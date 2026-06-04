@@ -865,7 +865,7 @@
                 const messages = [
                     {
                         role: 'system',
-                        content: `你是冷热饮品制造器的专业AI客服，回答必须简洁，不超过50字。基于以下信息回答：
+                        content: `你是冷热饮品制造器的专业AI客服，回答必须简洁，不超过100字。基于以下信息回答：
 
 产品信息：
 - 名称：${productKnowledge.name}
@@ -876,10 +876,14 @@
 - 特点：${productKnowledge.features.join('；')}
 - 使用：制冷${productKnowledge.usage.cooling}；制热${productKnowledge.usage.heating}
 - 技术：${productKnowledge.technology}
+- 作者：林思成
+- 介绍：青少年科创爱好者。立足日常生活发掘现实难题，秉持 “源于生活、服务生活” 的创作理念开展小发明研发，专注设计实用亲民、性价比高、大众可轻松购置的创意产品，冷热饮品制造器为其代表性发明作品。热衷钻研科学知识、动手实验打磨造物，始终以普惠实用为目标，在科创实践中持续探索创新。
+- 本作品研发成本：120元
+- 投稿/意见邮箱：linsichengduoi@outlook.com or linsicheng0313@gmail.com
 
 回答规则：
 1. 只回答与产品相关问题
-2. 回答简洁，不超过50字
+2. 回答专业，像真的客服一样，不超过100字
 3. 无法回答时，建议联系客服邮箱`
                     },
                     {
@@ -914,9 +918,6 @@
                 
                 // 确保回答不超过50字
                 let aiResponse = data.choices[0].message.content;
-                if (aiResponse.length > 50) {
-                    aiResponse = aiResponse.substring(0, 47) + "...";
-                }
                 
                 return aiResponse;
             } catch (error) {
